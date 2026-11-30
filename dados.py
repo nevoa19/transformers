@@ -1,8 +1,12 @@
 import zipfile
+import numpy as np
 import pandas as pd
 
 ARQ_DADOS = "jena_climate_2009_2016.csv.zip"
 COLUNAS_VENTO = ["wv (m/s)", "max. wv (m/s)"]
+
+FIM_TREINO = "2014-12-31 23:00:00"
+FIM_VALIDACAO = "2015-12-31 23:00:00"
 
 
 def ler_jena():
@@ -54,6 +58,47 @@ def preparar():
     return horario, info
 
 
+def direcao_em_seno_cosseno(df):
+    df = df.copy()
+    radianos = df["wd (deg)"] * np.pi / 180
+    df["wd sen"] = np.sin(radianos)
+    df["wd cos"] = np.cos(radianos)
+    df = df.drop(columns=["wd (deg)"])
+    return df
+
+
+def dividir(df):
+    treino = df[:FIM_TREINO]
+    resto = df[df.index > pd.Timestamp(FIM_TREINO)]
+    validacao = resto[:FIM_VALIDACAO]
+    teste = resto[resto.index > pd.Timestamp(FIM_VALIDACAO)]
+    return treino, validacao, teste
+
+
+def normalizar(treino, validacao, teste):
+    media = treino.mean()
+    desvio = treino.std()
+    partes = []
+    for parte in [treino, validacao, teste]:
+        partes.append((parte - media) / desvio)
+    return partes[0], partes[1], partes[2], media, desvio
+
+
+def dados_modelo():
+    df, info = preparar()
+    df = direcao_em_seno_cosseno(df)
+    treino, validacao, teste = dividir(df)
+    tr, va, te, media, desvio = normalizar(treino, validacao, teste)
+    d = {}
+    d["treino"] = tr
+    d["validacao"] = va
+    d["teste"] = te
+    d["media"] = media
+    d["desvio"] = desvio
+    d["colunas"] = list(df.columns)
+    return d
+
+
 if __name__ == "__main__":
     df, info = preparar()
     print(f"linhas brutas (10 min): {info['linhas_brutas']}  horarios duplicados: {info['duplicadas']}")
@@ -64,3 +109,15 @@ if __name__ == "__main__":
     print()
     for c in df.columns:
         print(f"{c:18s} min {df[c].min():10.2f}  max {df[c].max():10.2f}")
+
+    print()
+    d = dados_modelo()
+    for nome in ["treino", "validacao", "teste"]:
+        parte = d[nome]
+        print(f"{nome:10s} {len(parte):6d} horas  {parte.index[0]} ate {parte.index[len(parte) - 1]}")
+    print(f"variaveis de entrada: {len(d['colunas'])} (wd trocada por seno e cosseno)")
+
+    print("\nmedia e desvio depois de normalizar (treino deve dar 0 e 1)")
+    for nome in ["treino", "validacao", "teste"]:
+        parte = d[nome]
+        print(f"{nome:10s} media {parte.values.mean():+.3f}  desvio {parte.values.std():.3f}")

@@ -4,7 +4,7 @@ Mini-projeto 04 (IA): previsão de séries temporais da base Jena Climate (2009 
 
 ## Requisitos
 - Python 3.10 ou superior
-- pandas, matplotlib
+- numpy, pandas, matplotlib
 
     pip install -r requirements.txt
 
@@ -27,6 +27,9 @@ o ciclo diário médio de quatro variáveis e a matriz de correlação.
 - cada token é uma hora, usando a medição da hora cheia
 - horários duplicados ficam com a primeira medição
 - horas que faltam na base são preenchidas por interpolação linear no tempo
+- a direção do vento (`wd`, em graus) vira seno e cosseno, para 359° e 1° ficarem próximos (15 variáveis de entrada)
+- divisão cronológica: treino de 2009 a 2014, validação em 2015 e teste em 2016
+- normalização (x - média) / desvio, com média e desvio calculados só no treino
 
 ## Saídas
 Em `resultados/`:
