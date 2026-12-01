@@ -35,6 +35,10 @@ e o formato dos pesos de atenção.
 
 Treina o modelo nos dois objetivos (m = 48, n = 64, 4 cabeças, 2 blocos, 10 épocas) e gera a curva de perda por época.
 
+    python busca.py
+
+Busca aleatória de hiperparâmetros nos dois objetivos. Leva cerca de 25 minutos numa GPU (RTX 5060).
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -69,3 +73,10 @@ Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncode
 - otimizador Adam, taxa de aprendizado 0,001, lotes de 256 janelas, dropout 0,1
 - a cada época mede a perda na validação e guarda os pesos da época com menor perda de validação
 - usa GPU quando disponível
+
+## Busca de hiperparâmetros
+- valores possíveis: m em {24, 48, 96}, n em {32, 64, 128}, cabeças em {2, 4, 8} e blocos em {1, 2, 3} (81 combinações)
+- 20 combinações sorteadas com semente 42, as mesmas para os dois objetivos
+- cada combinação treina por 12 épocas e vale a menor perda de validação
+- a escolhida de cada objetivo é a de menor perda de validação
+- saídas: `resultados/busca.json` e `resultados/tabelas/busca.tex`

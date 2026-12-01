@@ -1,0 +1,430 @@
+{
+  "próximo token": {
+    "resultados": [
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 13711,
+        "perda_val": 0.11591299531064646,
+        "melhor_epoca": 12,
+        "tempo": 17.875457763671875
+      },
+      {
+        "m": 24,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 1,
+        "parametros": 51983,
+        "perda_val": 0.11429638352804568,
+        "melhor_epoca": 11,
+        "tempo": 13.625355243682861
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 2,
+        "parametros": 400527,
+        "perda_val": 0.11410579554004556,
+        "melhor_epoca": 6,
+        "tempo": 23.397791147232056
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 400527,
+        "perda_val": 0.11381897059353915,
+        "melhor_epoca": 6,
+        "tempo": 26.77741289138794
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 39119,
+        "perda_val": 0.11452532545265744,
+        "melhor_epoca": 12,
+        "tempo": 26.487399101257324
+      },
+      {
+        "m": 24,
+        "n": 64,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 51983,
+        "perda_val": 0.11465060882843457,
+        "melhor_epoca": 11,
+        "tempo": 13.681412935256958
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 8,
+        "blocos": 3,
+        "parametros": 598799,
+        "perda_val": 0.11388303451684771,
+        "melhor_epoca": 6,
+        "tempo": 37.54051423072815
+      },
+      {
+        "m": 24,
+        "n": 32,
+        "cabecas": 8,
+        "blocos": 3,
+        "parametros": 39119,
+        "perda_val": 0.11435682468471073,
+        "melhor_epoca": 12,
+        "tempo": 26.54607343673706
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 1,
+        "parametros": 51983,
+        "perda_val": 0.11486775480341493,
+        "melhor_epoca": 11,
+        "tempo": 15.658888578414917
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 13711,
+        "perda_val": 0.11610286647267469,
+        "melhor_epoca": 12,
+        "tempo": 14.041623592376709
+      },
+      {
+        "m": 96,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 598799,
+        "perda_val": 0.11465520193647259,
+        "melhor_epoca": 10,
+        "tempo": 71.57613515853882
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 598799,
+        "perda_val": 0.11410172138606002,
+        "melhor_epoca": 11,
+        "tempo": 32.40662980079651
+      },
+      {
+        "m": 48,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 1,
+        "parametros": 51983,
+        "perda_val": 0.11521875127616336,
+        "melhor_epoca": 10,
+        "tempo": 13.972286224365234
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 101967,
+        "perda_val": 0.11402828474756974,
+        "melhor_epoca": 8,
+        "tempo": 42.76183533668518
+      },
+      {
+        "m": 24,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 598799,
+        "perda_val": 0.11432290410165821,
+        "melhor_epoca": 12,
+        "tempo": 26.213701725006104
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 3,
+        "parametros": 151951,
+        "perda_val": 0.11480573035728459,
+        "melhor_epoca": 10,
+        "tempo": 34.88410925865173
+      },
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 2,
+        "blocos": 3,
+        "parametros": 39119,
+        "perda_val": 0.11551592402015697,
+        "melhor_epoca": 12,
+        "tempo": 27.391536474227905
+      },
+      {
+        "m": 48,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 101967,
+        "perda_val": 0.11277563752960568,
+        "melhor_epoca": 12,
+        "tempo": 20.600735902786255
+      },
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 39119,
+        "perda_val": 0.11595438803276967,
+        "melhor_epoca": 12,
+        "tempo": 35.5105836391449
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 8,
+        "blocos": 1,
+        "parametros": 13711,
+        "perda_val": 0.11594905893774181,
+        "melhor_epoca": 11,
+        "tempo": 13.968738079071045
+      }
+    ],
+    "escolhido": {
+      "m": 48,
+      "n": 64,
+      "cabecas": 8,
+      "blocos": 2,
+      "parametros": 101967,
+      "perda_val": 0.11277563752960568,
+      "melhor_epoca": 12,
+      "tempo": 20.600735902786255
+    }
+  },
+  "24 horas": {
+    "resultados": [
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 25096,
+        "perda_val": 0.31889136376831767,
+        "melhor_epoca": 11,
+        "tempo": 16.18759322166443
+      },
+      {
+        "m": 24,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 1,
+        "parametros": 74408,
+        "perda_val": 0.31105208585036004,
+        "melhor_epoca": 12,
+        "tempo": 14.411715507507324
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 2,
+        "parametros": 445032,
+        "perda_val": 0.31277298954403265,
+        "melhor_epoca": 4,
+        "tempo": 23.970834493637085
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 445032,
+        "perda_val": 0.31500552909011215,
+        "melhor_epoca": 3,
+        "tempo": 27.254393339157104
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 50504,
+        "perda_val": 0.3159384545728106,
+        "melhor_epoca": 12,
+        "tempo": 26.70297932624817
+      },
+      {
+        "m": 24,
+        "n": 64,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 74408,
+        "perda_val": 0.31332091901792963,
+        "melhor_epoca": 11,
+        "tempo": 13.949230670928955
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 8,
+        "blocos": 3,
+        "parametros": 643304,
+        "perda_val": 0.31937813203207766,
+        "melhor_epoca": 2,
+        "tempo": 37.7961061000824
+      },
+      {
+        "m": 24,
+        "n": 32,
+        "cabecas": 8,
+        "blocos": 3,
+        "parametros": 50504,
+        "perda_val": 0.31285896654122464,
+        "melhor_epoca": 12,
+        "tempo": 26.65855646133423
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 1,
+        "parametros": 74408,
+        "perda_val": 0.31476419962689967,
+        "melhor_epoca": 10,
+        "tempo": 15.977625608444214
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 1,
+        "parametros": 25096,
+        "perda_val": 0.3191937423744305,
+        "melhor_epoca": 12,
+        "tempo": 14.180184841156006
+      },
+      {
+        "m": 96,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 643304,
+        "perda_val": 0.32052641326169035,
+        "melhor_epoca": 2,
+        "tempo": 71.64142894744873
+      },
+      {
+        "m": 48,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 643304,
+        "perda_val": 0.3203268998826328,
+        "melhor_epoca": 2,
+        "tempo": 32.771347999572754
+      },
+      {
+        "m": 48,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 1,
+        "parametros": 74408,
+        "perda_val": 0.31372018412762237,
+        "melhor_epoca": 12,
+        "tempo": 14.442652463912964
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 124392,
+        "perda_val": 0.31512763770334895,
+        "melhor_epoca": 6,
+        "tempo": 42.96685791015625
+      },
+      {
+        "m": 24,
+        "n": 128,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 643304,
+        "perda_val": 0.3171646470702312,
+        "melhor_epoca": 6,
+        "tempo": 26.530471563339233
+      },
+      {
+        "m": 96,
+        "n": 64,
+        "cabecas": 2,
+        "blocos": 3,
+        "parametros": 174376,
+        "perda_val": 0.31199368906923364,
+        "melhor_epoca": 6,
+        "tempo": 35.10847544670105
+      },
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 2,
+        "blocos": 3,
+        "parametros": 50504,
+        "perda_val": 0.3135363645830056,
+        "melhor_epoca": 12,
+        "tempo": 27.629993200302124
+      },
+      {
+        "m": 48,
+        "n": 64,
+        "cabecas": 8,
+        "blocos": 2,
+        "parametros": 124392,
+        "perda_val": 0.31272101938717656,
+        "melhor_epoca": 7,
+        "tempo": 20.75760769844055
+      },
+      {
+        "m": 96,
+        "n": 32,
+        "cabecas": 4,
+        "blocos": 3,
+        "parametros": 50504,
+        "perda_val": 0.31375567367225593,
+        "melhor_epoca": 12,
+        "tempo": 35.45715832710266
+      },
+      {
+        "m": 48,
+        "n": 32,
+        "cabecas": 8,
+        "blocos": 1,
+        "parametros": 25096,
+        "perda_val": 0.3159222727726567,
+        "melhor_epoca": 12,
+        "tempo": 14.186731815338135
+      }
+    ],
+    "escolhido": {
+      "m": 24,
+      "n": 64,
+      "cabecas": 8,
+      "blocos": 1,
+      "parametros": 74408,
+      "perda_val": 0.31105208585036004,
+      "melhor_epoca": 12,
+      "tempo": 14.411715507507324
+    }
+  }
+}
