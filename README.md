@@ -43,6 +43,11 @@ Busca aleatória de hiperparâmetros nos dois objetivos. Leva cerca de 25 minuto
 
 Treina as configurações escolhidas na busca por 30 épocas, avalia no teste e compara com dois baselines.
 
+    python previsoes.py
+
+Usa os modelos salvos para analisar as previsões no teste. Gera o erro por variável nas unidades originais,
+o MSE por hora à frente no objetivo de 24 h e dois exemplos de previsão da temperatura.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -92,3 +97,4 @@ Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncode
   - persistência: repete o último token da janela em todos os passos previstos
   - dia anterior: repete os valores das mesmas horas do dia anterior
 - saídas: `resultados/avaliacao.json`, `resultados/tabelas/teste.tex` e a curva de perda final em `resultados/figuras/perdas`
+- `previsoes.py` desfaz a normalização e mede o erro absoluto médio de cada variável (`resultados/tabelas/mae_variaveis.tex`)

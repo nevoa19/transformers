@@ -74,3 +74,48 @@ def grafico_perdas(historicos):
         eixos[i].legend(fontsize=8)
         i += 1
     salvar("perdas")
+
+
+def grafico_mse_horizonte(mse):
+    fig, ax = plt.subplots(figsize=(4, 3))
+    for nome in mse:
+        horas = []
+        h = 1
+        while h <= len(mse[nome]):
+            horas.append(h)
+            h += 1
+        ax.plot(horas, mse[nome], "o-", markersize=3, label=nome)
+    ax.set_xlabel("horas à frente")
+    ax.set_ylabel("MSE no teste")
+    ax.set_xticks([1, 6, 12, 18, 24])
+    ax.legend(fontsize=8)
+    salvar("mse_horizonte")
+
+
+def grafico_exemplos(exemplos):
+    fig, eixos = plt.subplots(1, len(exemplos), figsize=(4.5 * len(exemplos), 3), sharey=True)
+    i = 0
+    while i < len(exemplos):
+        e = exemplos[i]
+        m = len(e["entrada"])
+        passado = []
+        futuro = []
+        h = -m + 1
+        while h <= 0:
+            passado.append(h)
+            h += 1
+        h = 1
+        while h <= len(e["real"]):
+            futuro.append(h)
+            h += 1
+        eixos[i].plot(passado, e["entrada"], color="black", label="janela")
+        eixos[i].plot(futuro, e["real"], color="black", linestyle="--", label="real")
+        eixos[i].plot(futuro, e["transformer"], color="#d62728", label="transformer")
+        eixos[i].plot(futuro, e["persistência"], color="gray", label="persistência")
+        eixos[i].axvline(0.5, color="gray", linewidth=0.8)
+        eixos[i].set_title("previsão a partir de " + e["inicio"][:16], fontsize=9)
+        eixos[i].set_xlabel("horas em relação ao fim da janela")
+        i += 1
+    eixos[0].set_ylabel("temperatura (°C)")
+    eixos[0].legend(fontsize=7)
+    salvar("previsoes_24h")
