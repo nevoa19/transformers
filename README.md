@@ -4,7 +4,7 @@ Mini-projeto 04 (IA): previsão de séries temporais da base Jena Climate (2009 
 
 ## Requisitos
 - Python 3.10 ou superior
-- numpy, pandas, matplotlib
+- numpy, pandas, matplotlib, torch
 
     pip install -r requirements.txt
 
@@ -22,6 +22,10 @@ Lê a base, faz a limpeza e mostra o período e a faixa de valores de cada vari�
 Análise estatística breve. Gera a tabela de estatísticas descritivas, a série da temperatura,
 o ciclo diário médio de quatro variáveis e a matriz de correlação.
 
+    python janelas.py
+
+Mostra quantas janelas cada parte tem e confere se a entrada e o alvo estão alinhados.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -30,6 +34,12 @@ o ciclo diário médio de quatro variáveis e a matriz de correlação.
 - a direção do vento (`wd`, em graus) vira seno e cosseno, para 359° e 1° ficarem próximos (15 variáveis de entrada)
 - divisão cronológica: treino de 2009 a 2014, validação em 2015 e teste em 2016
 - normalização (x - média) / desvio, com média e desvio calculados só no treino
+
+## Janelas
+- cada janela tem m tokens de 1 hora (duração L = m horas) com as 15 variáveis
+- as janelas deslizam de 1 em 1 hora
+- objetivo 1: o alvo é o token seguinte à janela
+- objetivo 2: o alvo são os 24 tokens seguintes, que juntos representam 24 horas
 
 ## Saídas
 Em `resultados/`:
