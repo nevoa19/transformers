@@ -26,6 +26,11 @@ o ciclo diário médio de quatro variáveis e a matriz de correlação.
 
 Mostra quantas janelas cada parte tem e confere se a entrada e o alvo estão alinhados.
 
+    python modelo.py
+
+Testa o codificador com dados aleatórios. Mostra o formato da saída, o número de parâmetros
+e o formato dos pesos de atenção.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -45,3 +50,12 @@ Mostra quantas janelas cada parte tem e confere se a entrada e o alvo estão ali
 Em `resultados/`:
 - `tabelas/`: tabelas em LaTeX
 - `figuras/`: figuras em pdf e png
+
+## Modelo
+Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncoder`, para ter acesso aos pesos de atenção de cada cabeça.
+- projeção linear de cada token (15 variáveis) para um vetor de dimensão n
+- soma da codificação posicional senoidal
+- blocos codificadores com atenção multicabeça, conexão residual, normalização de camada e rede feed-forward (4n neurônios)
+- a representação densa da janela é a saída do último token
+- uma camada linear leva essa representação aos valores previstos (horizonte x 15)
+- hiperparâmetros: m (tokens por janela), n (dimensão), número de cabeças e número de blocos
