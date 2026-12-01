@@ -39,6 +39,10 @@ Treina o modelo nos dois objetivos (m = 48, n = 64, 4 cabeças, 2 blocos, 10 ép
 
 Busca aleatória de hiperparâmetros nos dois objetivos. Leva cerca de 25 minutos numa GPU (RTX 5060).
 
+    python avaliacao.py
+
+Treina as configurações escolhidas na busca por 30 épocas, avalia no teste e compara com dois baselines.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -80,3 +84,11 @@ Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncode
 - cada combinação treina por 12 épocas e vale a menor perda de validação
 - a escolhida de cada objetivo é a de menor perda de validação
 - saídas: `resultados/busca.json` e `resultados/tabelas/busca.tex`
+
+## Avaliação
+- cada objetivo usa a configuração de menor perda de validação na busca, treinada por 30 épocas
+- os pesos da melhor época na validação ficam em `resultados/modelos/`
+- MSE no teste comparado com dois baselines
+  - persistência: repete o último token da janela em todos os passos previstos
+  - dia anterior: repete os valores das mesmas horas do dia anterior
+- saídas: `resultados/avaliacao.json`, `resultados/tabelas/teste.tex` e a curva de perda final em `resultados/figuras/perdas`
