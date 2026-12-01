@@ -31,6 +31,10 @@ Mostra quantas janelas cada parte tem e confere se a entrada e o alvo estão ali
 Testa o codificador com dados aleatórios. Mostra o formato da saída, o número de parâmetros
 e o formato dos pesos de atenção.
 
+    python treino.py
+
+Treina o modelo nos dois objetivos (m = 48, n = 64, 4 cabeças, 2 blocos, 10 épocas) e gera a curva de perda por época.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -59,3 +63,9 @@ Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncode
 - a representação densa da janela é a saída do último token
 - uma camada linear leva essa representação aos valores previstos (horizonte x 15)
 - hiperparâmetros: m (tokens por janela), n (dimensão), número de cabeças e número de blocos
+
+## Treino
+- função de perda: erro quadrático médio (MSE) sobre todas as variáveis e todos os passos previstos
+- otimizador Adam, taxa de aprendizado 0,001, lotes de 256 janelas, dropout 0,1
+- a cada época mede a perda na validação e guarda os pesos da época com menor perda de validação
+- usa GPU quando disponível

@@ -52,3 +52,25 @@ def grafico_correlacao(corr):
     ax.set_yticklabels(nomes, fontsize=8)
     plt.colorbar(im, ax=ax, label="correlação de Pearson")
     salvar("correlacao")
+
+
+def grafico_perdas(historicos):
+    nomes = list(historicos.keys())
+    fig, eixos = plt.subplots(1, len(nomes), figsize=(4 * len(nomes), 3))
+    i = 0
+    while i < len(nomes):
+        h = historicos[nomes[i]]
+        epocas = []
+        e = 1
+        while e <= len(h["treino"]):
+            epocas.append(e)
+            e += 1
+        eixos[i].plot(epocas, h["treino"], "o-", markersize=3, label="treino")
+        eixos[i].plot(epocas, h["validacao"], "o-", markersize=3, label="validação")
+        eixos[i].axvline(h["melhor_epoca"], color="gray", linestyle="--", linewidth=1)
+        eixos[i].set_title(nomes[i], fontsize=9)
+        eixos[i].set_xlabel("época")
+        eixos[i].set_ylabel("perda (MSE)")
+        eixos[i].legend(fontsize=8)
+        i += 1
+    salvar("perdas")
