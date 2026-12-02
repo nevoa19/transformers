@@ -119,3 +119,45 @@ def grafico_exemplos(exemplos):
     eixos[0].set_ylabel("temperatura (°C)")
     eixos[0].legend(fontsize=7)
     salvar("previsoes_24h")
+
+
+def grafico_mapas(medias, nome, titulo):
+    blocos = len(medias)
+    cabecas = medias[0].shape[0]
+    m = medias[0].shape[1]
+    fig, eixos = plt.subplots(blocos, cabecas, figsize=(1.6 * cabecas, 1.7 * blocos + 0.4), squeeze=False)
+    b = 0
+    while b < blocos:
+        c = 0
+        while c < cabecas:
+            ax = eixos[b][c]
+            ax.imshow(medias[b][c].numpy(), cmap="viridis", extent=[-(m - 1) - 0.5, 0.5, 0.5, -(m - 1) - 0.5])
+            ax.set_title(f"bloco {b + 1}, cabeça {c + 1}", fontsize=6)
+            ax.tick_params(labelsize=5)
+            c += 1
+        b += 1
+    fig.suptitle(titulo + " (eixo horizontal: token consultado, vertical: token que consulta, 0 = último)", fontsize=7)
+    salvar(nome)
+
+
+def grafico_defasagem(ultimo_bloco, nome, titulo):
+    cabecas = ultimo_bloco.shape[0]
+    m = ultimo_bloco.shape[1]
+    fig, ax = plt.subplots(figsize=(5, 2.8))
+    c = 0
+    while c < cabecas:
+        linha = ultimo_bloco[c, m - 1].tolist()
+        defasagens = []
+        pesos = []
+        i = 0
+        while i < m:
+            defasagens.append(m - 1 - i)
+            pesos.append(linha[i])
+            i += 1
+        ax.plot(defasagens, pesos, label=f"cabeça {c + 1}", linewidth=1)
+        c += 1
+    ax.set_xlabel("defasagem (horas antes do último token)")
+    ax.set_ylabel("peso de atenção")
+    ax.set_title(titulo + ": atenção do último token no último bloco", fontsize=8)
+    ax.legend(fontsize=6, ncol=2)
+    salvar(nome)

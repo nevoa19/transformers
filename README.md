@@ -48,6 +48,10 @@ Treina as configurações escolhidas na busca por 30 épocas, avalia no teste e 
 Usa os modelos salvos para analisar as previsões no teste. Gera o erro por variável nas unidades originais,
 o MSE por hora à frente no objetivo de 24 h e dois exemplos de previsão da temperatura.
 
+    python atencao.py
+
+Mapas de atenção dos modelos salvos. Calcula a média dos pesos de cada bloco e cabeça em 1.000 janelas do teste.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
@@ -98,3 +102,9 @@ Codificador Transformer em `modelo.py`, escrito sem usar o `nn.TransformerEncode
   - dia anterior: repete os valores das mesmas horas do dia anterior
 - saídas: `resultados/avaliacao.json`, `resultados/tabelas/teste.tex` e a curva de perda final em `resultados/figuras/perdas`
 - `previsoes.py` desfaz a normalização e mede o erro absoluto médio de cada variável (`resultados/tabelas/mae_variaveis.tex`)
+
+## Mapas de atenção
+- os pesos vêm da softmax de cada cabeça, devolvidos pelo próprio `modelo.py`
+- média sobre 1.000 janelas do teste sorteadas com semente 42
+- `mapas_1h` e `mapas_24h`: um mapa m x m por bloco e cabeça (linha = token que consulta, coluna = token consultado)
+- `defasagem_1h` e `defasagem_24h`: peso que o último token dá a cada hora da janela, no último bloco
