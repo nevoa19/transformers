@@ -52,6 +52,11 @@ o MSE por hora à frente no objetivo de 24 h e dois exemplos de previsão da tem
 
 Mapas de atenção dos modelos salvos. Calcula a média dos pesos de cada bloco e cabeça em 1.000 janelas do teste.
 
+    python teste_perturbacao.py
+
+Avalia os modelos salvos no teste com a entrada alterada (ruído gaussiano ou uma variável trocada pela média).
+Só mostra os resultados no terminal, não altera nada em `resultados/`.
+
 ## Preparação dos dados
 - valores -9999 nas colunas de velocidade do vento (`wv` e `max. wv`) são erros de leitura e viram 0
 - cada token é uma hora, usando a medição da hora cheia
